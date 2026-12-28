@@ -10,7 +10,7 @@ public class OrderItem {
         if (product == null) {
             throw new IllegalArgumentException("Product.Product must not be null.");
         }
-        if (quantity < 1 || quantity >= 50) {
+        if (quantity < 1 || quantity > 50) {
             throw new IllegalArgumentException("Quantity must be between 1 and 50.");
         }
         this.product = product;
@@ -30,7 +30,7 @@ public class OrderItem {
     public void increaseQuantity(int extra){
         if (extra <1) throw new IllegalArgumentException("Extra quantity must be at least 1.");
         int newQuantity = quantity + extra;
-        if (newQuantity >=50) throw new IllegalArgumentException("Quantity must be between 1 and 50.");
+        if (newQuantity >50) throw new IllegalArgumentException("Quantity must be between 1 and 50.");
         this.quantity = newQuantity;
     }
 

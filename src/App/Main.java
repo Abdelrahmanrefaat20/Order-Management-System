@@ -163,8 +163,7 @@ private static void payOrder() {
     System.out.println("  2. Card");
     System.out.println("  3. Wallet");
     System.out.print("Choice: ");
-    int choice = scanner.nextInt();
-    scanner.nextLine();
+    int choice = readInt("Choice: ");
 
     PaymentMethod method;
     switch (choice) {
@@ -243,8 +242,14 @@ private static Order findOrder() {
 
 private static int readInt(String prompt) {
     System.out.print(prompt);
+    String line;
     try {
-        return Integer.parseInt(scanner.nextLine().trim());
+        line = scanner.nextLine();
+    } catch (NoSuchElementException e) {
+        throw new IllegalArgumentException("Input closed.");
+    }
+    try {
+        return Integer.parseInt(line.trim());
     } catch (NumberFormatException e) {
         throw new IllegalArgumentException("Please enter a valid whole number.");
     }

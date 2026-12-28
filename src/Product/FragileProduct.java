@@ -1,11 +1,12 @@
 package Product;
 
 public class FragileProduct extends Product {
-    private final int packagingFee;
 
-    public FragileProduct(String id, String name, double basePrice, int packagingFee) {
+    private final double packagingFee;
+
+    public FragileProduct(String id, String name, double basePrice, double packagingFee) {
         super(id, name, basePrice);
-        if (packagingFee<0) {
+        if (packagingFee < 0) {
             throw new IllegalArgumentException("Packaging fee must be 0 or more.");
         }
         this.packagingFee = packagingFee;
@@ -14,11 +15,11 @@ public class FragileProduct extends Product {
     @Override
     public double calculateItemTotal(int quantity) {
         validateQuantity(quantity);
-        return (getBasePrice()+packagingFee)*quantity;
+        return (getBasePrice() + packagingFee) * quantity;
     }
 
     @Override
     public String getPricingNote() {
-        return "+ "+ packagingFee+" packaging fee per unit";
+        return String.format("+ %.2f packaging fee per unit", packagingFee);
     }
 }

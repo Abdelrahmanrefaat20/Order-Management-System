@@ -9,13 +9,13 @@ public class WalletPayment implements PaymentMethod {
             throw new IllegalArgumentException("Phone number must be 11 digits starting with 01.");
         }
         if (balance<0)   throw new IllegalArgumentException("Balance must be 0 or more.");
-        this.phoneNumber = phoneNumber;
+        this.phoneNumber = phoneNumber.trim();
         this.balance = balance;
     }
 
     @Override
     public String getName() {
-        return "Wallet: " + phoneNumber;
+        return "Wallet " + phoneNumber;
     }
 
     @Override
