@@ -150,7 +150,7 @@ public class Order {
              throw new IllegalStateException(
                      "Cannot move order " + orderId + " from " + status + " to SHIPPED.");
          }
-        this.status = OrderStatus.PAID;
+        this.status = OrderStatus.SHIPPED;
     }
 
     public void deliver(){
